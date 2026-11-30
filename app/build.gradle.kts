@@ -76,6 +76,11 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             all {
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2"
+                )
+                it.systemProperty("robolectric.dependency.repo.id", "maven-central-gcs")
                 it.jvmArgs(
                     "--add-opens=java.base/java.lang=ALL-UNNAMED",
                     "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",

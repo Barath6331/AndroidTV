@@ -35,12 +35,12 @@ jobs:
       - name: Run unit tests before release
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: ./gradlew testDebugUnitTest --no-configuration-cache
+        run: ./gradlew testDebugUnitTest --no-configuration-cache --max-workers=2
 
       - name: Build Release APK
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: ./gradlew assembleRelease --no-configuration-cache
+        run: ./gradlew assembleRelease --no-configuration-cache --max-workers=2
 
       - name: Sign Release APK (when keystore secret is configured)
         if: ${{ secrets.KEYSTORE_BASE64 != '' }}

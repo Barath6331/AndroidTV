@@ -36,17 +36,17 @@ jobs:
       - name: Run unit & database tests
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: ./gradlew testDebugUnitTest --no-configuration-cache
+        run: ./gradlew testDebugUnitTest --no-configuration-cache --max-workers=2
 
       - name: Run Android Lint
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: ./gradlew lintDebug --no-configuration-cache
+        run: ./gradlew lintDebug --no-configuration-cache --max-workers=2
 
       - name: Build Debug APK
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: ./gradlew assembleDebug --no-configuration-cache
+        run: ./gradlew assembleDebug --no-configuration-cache --max-workers=2
 
       - name: Upload Unit Test Reports
         if: always()
