@@ -82,8 +82,8 @@ Captured from REELORA running on Android Emulator (`Pixel_9a` API 36 configured 
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/<your-username>/reelora-android-tv.git
-   cd reelora-android-tv
+   git clone https://github.com/harshit2313109/Android-TV.git
+   cd Android-TV
    ```
 2. **Open in Android Studio** (or build via Gradle CLI).
 3. **Configure TMDB API credentials** in `local.properties` (see section below).
