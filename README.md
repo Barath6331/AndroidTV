@@ -34,21 +34,20 @@
 
 ## Screenshots
 
-Captured from REELORA running on Android Emulator (`Pixel_9a` API 36 configured at `1920x1080` landscape, `320dpi` TV density) using D-pad navigation:
+Captured from REELORA running live against the TMDB API and Media3 ExoPlayer on Android Emulator (`Pixel_9a` API 36 configured at `1920x1080` landscape, `320dpi` TV density):
 
-| Screen | Preview / Status |
+| Screen | Preview |
 | --- | --- |
-| Splash Screen | Verified visually & via Compose UI test (pending standalone static capture after fade-in) |
 | Profile Selection | ![Profile Selection](docs/screenshots/profile_selection.png) |
 | Profile Creation | ![Profile Editor](docs/screenshots/profile_editor.png) |
-| Home Screen (Hero & Rows) | ![Home Screen](docs/screenshots/home.png) *(shown with missing TMDB key banner until `TMDB_API_KEY` is configured)* |
+| Home Screen (Hero & Rows) | ![Home Screen](docs/screenshots/home.png) |
 | Movies Discovery | ![Movies Discovery](docs/screenshots/movies_discovery.png) |
 | TV Shows Discovery | ![TV Discovery](docs/screenshots/tv_discovery.png) |
 | Search | ![Search](docs/screenshots/search.png) |
-| Movie Details | Pending live `TMDB_API_KEY` capture (verified via Compose UI test) |
-| TV Show Details & Episodes | Pending live `TMDB_API_KEY` capture |
-| My List (Watchlist) | Pending capture (verified via Compose UI & Room DB tests) |
-| Native Media3 Video Player | Pending capture (verified playing `sample-30s.mp4` via `Media3PlaybackInstrumentedTest`) |
+| Movie Details | ![Movie Details](docs/screenshots/movie_details.png) |
+| My List (Watchlist) | ![My List](docs/screenshots/watchlist.png) |
+| Native Media3 Video Player | ![Video Player](docs/screenshots/player.png) |
+| Settings | ![Settings](docs/screenshots/settings.png) |
 
 ---
 
