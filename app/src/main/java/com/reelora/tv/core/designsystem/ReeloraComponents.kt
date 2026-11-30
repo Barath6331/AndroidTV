@@ -12,8 +12,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,9 +65,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Border
+import androidx.tv.material3.ClickableSurfaceDefaults
+import androidx.tv.material3.Surface as TvSurface
 
 /**
- * Shared D-pad focusable container that scales smoothly and renders a crisp accent border when focused.
+ * Shared D-pad focusable container built on Compose for TV [TvSurface] for reliable
+ * DPAD_CENTER, Enter, and pointer/click handling across Android TV and touch devices.
  */
 @Composable
 fun ReeloraFocusableSurface(
@@ -83,38 +87,38 @@ fun ReeloraFocusableSurface(
     onFocusChangedCallback: ((Boolean) -> Unit)? = null,
     content: @Composable (isFocused: Boolean) -> Unit
 ) {
-    var isFocused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(
-        targetValue = if (isFocused) focusedScale else 1f,
-        animationSpec = spring(stiffness = 450f, dampingRatio = 0.78f),
-        label = "focus_scale"
-    )
-    val bgColor by animateColorAsState(
-        targetValue = if (isFocused) focusedContainerColor else containerColor,
-        animationSpec = tween(150),
-        label = "focus_bg"
-    )
-    val strokeColor by animateColorAsState(
-        targetValue = if (isFocused) focusedBorderColor else borderColor,
-        animationSpec = tween(150),
-        label = "focus_border"
-    )
+    val interactionSource = remember { MutableInteractionSource() }
+    val isFocused by interactionSource.collectIsFocusedAsState()
 
-    Box(
-        modifier = modifier
-            .scale(scale)
-            .clip(shape)
-            .background(bgColor, shape)
-            .border(
-                width = if (isFocused) ReeloraDimens.FocusBorderWidth else 1.dp,
-                color = strokeColor,
+    LaunchedEffect(isFocused) {
+        onFocusChangedCallback?.invoke(isFocused)
+    }
+
+    TvSurface(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        interactionSource = interactionSource,
+        shape = ClickableSurfaceDefaults.shape(shape = shape),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = containerColor,
+            contentColor = ReeloraColors.TextPrimary,
+            focusedContainerColor = focusedContainerColor,
+            focusedContentColor = ReeloraColors.TextPrimary,
+            disabledContainerColor = containerColor.copy(alpha = 0.5f),
+            disabledContentColor = ReeloraColors.TextMuted
+        ),
+        scale = ClickableSurfaceDefaults.scale(focusedScale = focusedScale),
+        border = ClickableSurfaceDefaults.border(
+            border = Border(
+                border = BorderStroke(1.dp, borderColor),
+                shape = shape
+            ),
+            focusedBorder = Border(
+                border = BorderStroke(ReeloraDimens.FocusBorderWidth, focusedBorderColor),
                 shape = shape
             )
-            .onFocusChanged { state ->
-                isFocused = state.isFocused
-                onFocusChangedCallback?.invoke(state.isFocused)
-            }
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+        )
     ) {
         content(isFocused)
     }

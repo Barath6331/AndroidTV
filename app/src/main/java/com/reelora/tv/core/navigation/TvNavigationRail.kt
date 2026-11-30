@@ -7,14 +7,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -37,18 +36,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,6 +49,7 @@ import com.reelora.tv.core.designsystem.ProfileAvatarIcon
 import com.reelora.tv.core.designsystem.ReeloraColors
 import com.reelora.tv.core.designsystem.ReeloraDimens
 import com.reelora.tv.core.designsystem.ReeloraEmblem
+import com.reelora.tv.core.designsystem.ReeloraFocusableSurface
 import com.reelora.tv.core.designsystem.ReeloraShapes
 import com.reelora.tv.core.designsystem.ReeloraTypography
 import com.reelora.tv.domain.model.UserProfile
@@ -159,47 +152,47 @@ private fun RailProfileItem(
     expanded: Boolean,
     onClick: () -> Unit
 ) {
-    var isFocused by remember { mutableStateOf(false) }
-    Row(
+    ReeloraFocusableSurface(
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(ReeloraShapes.Medium)
-            .background(
-                if (isFocused) ReeloraColors.SurfaceCardFocused else ReeloraColors.SurfaceCard.copy(alpha = 0.7f)
-            )
-            .border(
-                width = if (isFocused) 2.dp else 1.dp,
-                color = if (isFocused) ReeloraColors.BorderFocused else ReeloraColors.BorderSubtle,
-                shape = ReeloraShapes.Medium
-            )
-            .onFocusChanged { isFocused = it.isFocused }
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(8.dp)
             .testTag("nav_rail_profile"),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        ProfileAvatarIcon(
-            avatarId = profile.avatarId,
-            size = 34.dp,
-            isFocused = isFocused
-        )
-        AnimatedVisibility(
-            visible = expanded,
-            enter = fadeIn(tween(150)),
-            exit = fadeOut(tween(100))
+        shape = ReeloraShapes.Medium,
+        containerColor = ReeloraColors.SurfaceCard.copy(alpha = 0.7f),
+        focusedContainerColor = ReeloraColors.SurfaceCardFocused,
+        borderColor = ReeloraColors.BorderSubtle,
+        focusedBorderColor = ReeloraColors.BorderFocused,
+        focusedScale = 1.03f
+    ) { isFocused ->
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.padding(start = 10.dp)) {
-                Text(
-                    text = profile.name,
-                    style = ReeloraTypography.labelLarge.copy(color = ReeloraColors.TextPrimary),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = "Switch Profile",
-                    style = ReeloraTypography.labelSmall.copy(color = ReeloraColors.AccentCyan),
-                    maxLines = 1
-                )
+            ProfileAvatarIcon(
+                avatarId = profile.avatarId,
+                size = 34.dp,
+                isFocused = isFocused
+            )
+            AnimatedVisibility(
+                visible = expanded,
+                enter = fadeIn(tween(150)),
+                exit = fadeOut(tween(100))
+            ) {
+                Column(modifier = Modifier.padding(start = 10.dp)) {
+                    Text(
+                        text = profile.name,
+                        style = ReeloraTypography.labelLarge.copy(color = ReeloraColors.TextPrimary),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = "Switch Profile",
+                        style = ReeloraTypography.labelSmall.copy(color = ReeloraColors.AccentCyan),
+                        maxLines = 1
+                    )
+                }
             }
         }
     }
@@ -214,70 +207,62 @@ private fun RailNavItem(
     onClick: () -> Unit,
     testTag: String
 ) {
-    var isFocused by remember { mutableStateOf(false) }
-
-    val bgColor = when {
-        isFocused -> ReeloraColors.AccentViolet
-        selected -> ReeloraColors.SurfaceCardFocused
-        else -> Color.Transparent
-    }
-    val contentColor = when {
-        isFocused -> ReeloraColors.TextPrimary
-        selected -> ReeloraColors.AccentVioletBright
-        else -> ReeloraColors.TextSecondary
-    }
-
-    Row(
+    ReeloraFocusableSurface(
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp)
-            .clip(ReeloraShapes.Small)
-            .background(bgColor)
-            .border(
-                width = if (isFocused) 2.dp else if (selected) 1.dp else 0.dp,
-                color = when {
-                    isFocused -> ReeloraColors.AccentCyan
-                    selected -> ReeloraColors.AccentViolet.copy(alpha = 0.6f)
-                    else -> Color.Transparent
-                },
-                shape = ReeloraShapes.Small
-            )
-            .onFocusChanged { isFocused = it.isFocused }
-            .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = 12.dp)
             .testTag(testTag),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (selected && !isFocused) {
-            Box(
-                modifier = Modifier
-                    .width(3.dp)
-                    .height(22.dp)
-                    .background(ReeloraColors.AccentCyan, RoundedCornerShape(2.dp))
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+        shape = ReeloraShapes.Small,
+        containerColor = if (selected) ReeloraColors.SurfaceCardFocused else Color.Transparent,
+        focusedContainerColor = ReeloraColors.AccentViolet,
+        borderColor = if (selected) ReeloraColors.AccentViolet.copy(alpha = 0.6f) else Color.Transparent,
+        focusedBorderColor = ReeloraColors.AccentCyan,
+        focusedScale = 1.03f
+    ) { isFocused ->
+        val contentColor = when {
+            isFocused -> ReeloraColors.TextPrimary
+            selected -> ReeloraColors.AccentVioletBright
+            else -> ReeloraColors.TextSecondary
         }
-        Icon(
-            imageVector = icon,
-            contentDescription = label,
-            tint = contentColor,
-            modifier = Modifier.size(22.dp)
-        )
-        AnimatedVisibility(
-            visible = expanded,
-            enter = fadeIn(tween(150)),
-            exit = fadeOut(tween(100))
+
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = label,
-                style = ReeloraTypography.labelLarge.copy(
-                    color = contentColor,
-                    fontWeight = if (selected || isFocused) FontWeight.Bold else FontWeight.Medium
-                ),
-                modifier = Modifier.padding(start = 14.dp),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+            if (selected && !isFocused) {
+                Box(
+                    modifier = Modifier
+                        .width(3.dp)
+                        .height(22.dp)
+                        .background(ReeloraColors.AccentCyan, RoundedCornerShape(2.dp))
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+            }
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = contentColor,
+                modifier = Modifier.size(22.dp)
             )
+            AnimatedVisibility(
+                visible = expanded,
+                enter = fadeIn(tween(150)),
+                exit = fadeOut(tween(100))
+            ) {
+                Text(
+                    text = label,
+                    style = ReeloraTypography.labelLarge.copy(
+                        color = contentColor,
+                        fontWeight = if (selected || isFocused) FontWeight.Bold else FontWeight.Medium
+                    ),
+                    modifier = Modifier.padding(start = 14.dp),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
