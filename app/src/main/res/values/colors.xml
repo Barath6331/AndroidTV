@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="reelora_bg_deep">#FF080B14</color>
+    <color name="reelora_surface">#FF0F1424</color>
+    <color name="reelora_card">#FF161B2E</color>
+    <color name="reelora_violet">#FF7C3AED</color>
+    <color name="reelora_violet_light">#FFA78BFA</color>
+    <color name="reelora_cyan">#FF22D3EE</color>
+    <color name="reelora_white">#FFF8FAFC</color>
+</resources>

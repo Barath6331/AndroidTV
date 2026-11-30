@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">REELORA</string>
+    <string name="app_tagline">Cinema Reimagined for Television</string>
+    <string name="tmdb_attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+</resources>
